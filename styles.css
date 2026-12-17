@@ -286,15 +286,17 @@ button { cursor: pointer; }
 }
 
 .tactics-document {
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .tactics-document body {
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
 }
 
 .tactics-app {
@@ -302,13 +304,11 @@ button { cursor: pointer; }
   flex-direction: column;
   gap: 14px;
   width: min(100%, 560px);
-  height: 100%;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: visible;
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
-  -webkit-overflow-scrolling: touch;
 }
 
 .tactics-header {
@@ -472,7 +472,8 @@ button { cursor: pointer; }
 
 .tactics-playing-card.red { color: var(--red); }
 .tactics-playing-card[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: 1px; transform: translateY(-2px); }
-.tactics-playing-card:disabled { opacity: .48; }
+.tactics-playing-card:disabled { opacity: .68; }
+.actions-only .tactics-playing-card:disabled { opacity: .92; }
 .play-order { position: absolute; top: 3px; right: 4px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #111; color: white; font-size: 11px; }
 
 .selected-play { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 12px; min-height: 36px; }
@@ -823,6 +824,32 @@ button { cursor: pointer; }
 .round-modal { text-align: center; }
 .round-modal h2 { margin-top: 6px; }
 .round-modal p { margin-bottom: 16px; }
+
+@media (max-width: 480px) and (max-height: 950px) {
+  .table-app {
+    gap: 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .table-header {
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    gap: 7px;
+    min-height: 44px;
+  }
+  .table-back { width: 42px; height: 42px; }
+  .table-status > div { min-height: 48px; }
+  .table-rule-card { padding: 8px 10px; }
+  .active-rule { font-size: 18px; }
+  .discard-section, .hand-section-table { padding: 9px; }
+  .discard-layout { gap: 8px; margin-top: 6px; }
+  .table-card-face { flex-basis: 58px; height: 76px; font-size: 24px; }
+  .player-hand-table { gap: 5px; margin-top: 7px; }
+  .table-playing-card { min-height: 68px; font-size: 17px; }
+  .selected-play-summary { min-height: 20px; margin-top: 5px; }
+  .table-actions { gap: 5px; margin-top: 2px; }
+  .table-actions button { min-height: 44px; }
+  .table-notice { min-height: 18px; font-size: 12px; line-height: 1.2; }
+}
 
 @media (max-width: 380px) {
   .table-app { padding-right: 9px; padding-left: 9px; gap: 9px; }

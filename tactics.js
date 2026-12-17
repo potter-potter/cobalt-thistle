@@ -292,9 +292,13 @@ function renderPuzzle() {
   });
   els.puzzlePrompt.textContent = puzzle.prompt;
   els.puzzleRuleset.textContent = library.rulesets[puzzle.ruleset];
-  els.playHint.textContent = puzzle.playLength === 1
-    ? "Tap one card"
-    : `Tap ${puzzle.playLength} cards in order`;
+  const hasCardPlays = puzzle.answerKey.some(answer => Array.isArray(answer.play));
+  const actions = [...new Set(puzzle.answerKey.map(answer => answer.action).filter(Boolean))];
+  els.playHint.textContent = hasCardPlays
+    ? puzzle.playLength === 1
+      ? "Tap one card"
+      : `Tap ${puzzle.playLength} cards in order`
+    : `Choose ${actions.map(action => action === "pass" ? "Pass" : "Draw").join(" or ")}`;
   renderHand();
   renderActionChoices();
   renderSelectedMove();
@@ -308,6 +312,8 @@ function availableCards() {
 }
 
 function renderHand() {
+  const hasCardPlays = currentPuzzle.answerKey.some(answer => Array.isArray(answer.play));
+  els.playerHand.classList.toggle("actions-only", !hasCardPlays);
   const cardsAllowed = availableCards();
   els.playerHand.replaceChildren();
   currentPuzzle.hand.forEach(card => {

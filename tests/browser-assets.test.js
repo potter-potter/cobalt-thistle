@@ -35,6 +35,13 @@ test("Tactics loads tactics logic before its app", () => {
   assert.ok(logicScript < appScript);
 });
 
+test("Card Tactics uses page scrolling so the hand stays reachable on mobile", () => {
+  const css = fs.readFileSync("styles.css", "utf8");
+
+  assert.match(css, /\.tactics-document body\s*\{[^}]*overflow: visible;/);
+  assert.match(css, /\.tactics-app\s*\{[^}]*min-height: 100dvh;[^}]*overflow: visible;/);
+});
+
 test("Crazy Eights Table loads its shared and table logic before the app", () => {
   const html = fs.readFileSync("table.html", "utf8");
   const cardLogicScript = html.indexOf('<script src="./card-logic.js"></script>');
