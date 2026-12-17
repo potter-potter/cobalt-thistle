@@ -242,23 +242,35 @@ button { cursor: pointer; }
   min-width: 48px;
   height: 48px;
   margin-left: 8px;
+  border: 1px solid var(--accent);
   border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--accent);
+  color: #121212;
   font-size: 15px;
   font-weight: 800;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tactics-link:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.tactics-link:active {
+  transform: scale(.95);
 }
 
 .tactics-document {
-  overflow-x: hidden;
-  overflow-y: auto;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .tactics-document body {
-  height: auto;
-  min-height: 100dvh;
-  overflow: visible;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .tactics-app {
@@ -266,9 +278,13 @@ button { cursor: pointer; }
   flex-direction: column;
   gap: 14px;
   width: min(100%, 560px);
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
 }
 
 .tactics-header {
