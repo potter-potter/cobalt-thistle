@@ -64,6 +64,6 @@ Open **Stats** to see your exact-answer streak, best recorded speed, quiz count,
 
 The app is hosted as a regular static website on GitHub Pages:
 
-https://potter-potter.github.io/card-counter-trainer/
+https://potter-potter.github.io/cobalt-thistle/
 
 It needs an internet connection to load; it does not install as an app or work offline. Stats remain in the browser on the device and origin where you use it.
