@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>Card Counter Trainer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="topbar">
+      <label class="preset-select">
+        <span class="sr-only">Game preset</span>
+        <select id="presetSelect" aria-label="Game preset"></select>
+      </label>
+      <button class="icon-button" id="settingsButton" aria-label="Settings" title="Settings">⚙</button>
+    </header>
+
+    <section class="status" aria-live="polite">
+      <span id="progressText">0 / 52</span>
+      <span id="trackText">Track: 8s</span>
+      <button class="progress-toggle" id="progressToggle" type="button" aria-label="Hide progress">Hide</button>
+    </section>
+
+    <section class="card-stage" id="cardStage" role="button" tabindex="0" aria-label="Deal next card">
+      <div class="card" id="card">
+        <span class="card-corner card-corner-top" id="topCorner">–</span>
+        <span class="card-suit" id="centerSuit">♠</span>
+        <span class="card-corner card-corner-bottom" id="bottomCorner">–</span>
+      </div>
+      <p class="deal-hint" id="dealHint">Tap to deal</p>
+    </section>
+
+    <section class="controls" aria-label="Deal controls">
+      <div class="control-row">
+        <button class="control-button" id="autoButton" type="button">Auto: 1.0s</button>
+        <button class="control-button" id="quizNowButton" type="button">Quiz Now</button>
+      </div>
+      <div class="control-row">
+        <button class="control-button secondary" id="newDeckButton" type="button">New Deck</button>
+        <button class="control-button secondary" id="statsButton" type="button">Stats</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="quizModal" hidden>
+    <section class="modal quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <h2 id="quizTitle">Stop &amp; Quiz</h2>
+      <div id="quizQuestions"></div>
+      <div class="quiz-actions">
+        <button class="control-button" id="submitQuizButton" type="button">Check Answers</button>
+      </div>
+      <div id="quizResult" hidden>
+        <div id="feedbackText"></div>
+        <div id="breakdown"></div>
+        <div class="control-row quiz-next">
+          <button class="control-button" id="continueButton" type="button">Continue Deck</button>
+          <button class="control-button secondary" id="newQuizDeckButton" type="button">New Shuffled Deck</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-heading">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="icon-button" id="closeSettingsButton" aria-label="Close settings">×</button>
+      </div>
+      <label class="setting">
+        <span>Key rank</span>
+        <select id="rankSelect"></select>
+      </label>
+      <label class="setting">
+        <span>Target suit</span>
+        <select id="suitSelect"></select>
+      </label>
+      <label class="setting">
+        <span>Count</span>
+        <select id="countFrameSelect">
+          <option value="remaining">Remaining</option>
+          <option value="played">Played</option>
+        </select>
+      </label>
+      <label class="setting">
+        <span>Quiz stop point</span>
+        <select id="stopPointSelect">
+          <option value="random">Random 20–45</option>
+          <option value="15">Every 15 cards</option>
+          <option value="52">End of deck (52)</option>
+        </select>
+      </label>
+      <label class="setting">
+        <span>Auto-deal speed</span>
+        <select id="speedSelect">
+          <option value="500">0.5 seconds</option>
+          <option value="750">0.75 seconds</option>
+          <option value="1000" selected>1.0 seconds</option>
+          <option value="1500">1.5 seconds</option>
+          <option value="2000">2.0 seconds</option>
+        </select>
+      </label>
+      <label class="setting toggle-setting">
+        <span>Show progress</span>
+        <input type="checkbox" id="progressVisibleInput" checked>
+      </label>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="statsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <div class="modal-heading">
+        <h2 id="statsTitle">Session Stats</h2>
+        <button class="icon-button" id="closeStatsButton" aria-label="Close stats">×</button>
+      </div>
+      <div class="stat-grid">
+        <div><span>Streak</span><strong id="streakStat">0</strong></div>
+        <div><span>Best speed</span><strong id="speedStat">—</strong></div>
+        <div><span>Quizzes</span><strong id="quizStat">0</strong></div>
+        <div><span>Exact answers</span><strong id="accuracyStat">0%</strong></div>
+      </div>
+      <h3>Accuracy by mode</h3>
+      <div id="modeStats"></div>
+      <button class="control-button danger" id="resetStatsButton" type="button">Reset Stats</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

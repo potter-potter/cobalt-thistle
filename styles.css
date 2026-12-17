@@ -1,0 +1,236 @@
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --surface: #1b1b1b;
+  --surface-2: #242424;
+  --text: #f5f5f5;
+  --muted: #aaa;
+  --accent: #8bd17c;
+  --danger: #d66;
+  --card: #f7f7f2;
+  --red: #b31220;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button, select, input { font: inherit; }
+button, select { min-height: 48px; }
+button { cursor: pointer; }
+
+.app {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: 60px 36px minmax(0, 1fr) 108px;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.topbar, .status, .control-row, .modal-heading {
+  display: flex;
+  align-items: center;
+}
+
+.topbar, .modal-heading { justify-content: space-between; }
+
+.preset-select { flex: 1; min-width: 0; }
+.preset-select select, .setting select {
+  width: 100%;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 40px 0 12px;
+}
+
+.preset-select select { max-width: 410px; }
+
+.icon-button {
+  width: 48px;
+  min-width: 48px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 22px;
+}
+
+.topbar .icon-button { margin-left: 8px; }
+
+.status {
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.progress-toggle {
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.card-stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border-radius: 18px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.card {
+  position: relative;
+  width: min(64vw, 260px);
+  aspect-ratio: 5 / 7;
+  border-radius: 15px;
+  background: var(--card);
+  color: #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .38);
+  display: grid;
+  place-items: center;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.card.red { color: var(--red); }
+.card.flip { transform: scale(.96) rotateY(4deg); box-shadow: 0 0 0 3px var(--accent), 0 10px 30px rgba(0,0,0,.38); }
+
+.card-corner {
+  position: absolute;
+  width: 48px;
+  text-align: center;
+  font-size: clamp(24px, 7vw, 38px);
+  font-weight: 800;
+  line-height: 1;
+}
+.card-corner-top { top: 12px; left: 8px; }
+.card-corner-bottom { right: 8px; bottom: 12px; transform: rotate(180deg); }
+.card-suit { font-size: clamp(70px, 20vw, 112px); line-height: 1; }
+.deal-hint { position: absolute; bottom: 112px; margin: 0; color: #777; font-size: 13px; }
+
+.controls { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.control-row { gap: 8px; }
+.control-row > * { flex: 1; }
+
+.control-button {
+  min-height: 48px;
+  border: 1px solid #3d4e38;
+  border-radius: 10px;
+  background: #263527;
+  color: var(--text);
+  font-weight: 700;
+  padding: 8px;
+}
+.control-button.secondary { background: var(--surface); border-color: #383838; }
+.control-button.danger { width: 100%; margin-top: 18px; background: #3a2020; border-color: #633; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  align-items: end;
+  padding: 12px;
+  background: rgba(0, 0, 0, .72);
+}
+.modal-backdrop[hidden] { display: none; }
+
+.modal {
+  width: min(100%, 520px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  margin: 0 auto;
+  border: 1px solid #333;
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 18px;
+  box-shadow: 0 16px 50px rgba(0,0,0,.5);
+}
+.modal h2 { margin: 0 0 12px; }
+.modal h3 { margin: 18px 0 8px; }
+
+.setting {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  border-bottom: 1px solid #303030;
+}
+.setting select { height: 48px; }
+.toggle-setting input {
+  width: 48px;
+  height: 28px;
+  justify-self: end;
+  accent-color: var(--accent);
+}
+
+.quiz-modal { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+.quiz-question { margin: 14px 0; }
+.quiz-question label { display: block; margin-bottom: 8px; }
+.quiz-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+.quiz-answer-grid button {
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid #454545;
+  border-radius: 8px;
+  background: #272727;
+  color: var(--text);
+  font-weight: 700;
+}
+.quiz-answer-grid button.selected {
+  background: var(--accent);
+  color: #111;
+  border-color: var(--accent);
+}
+.quiz-actions { margin-top: 12px; }
+.quiz-actions .control-button { width: 100%; }
+.quiz-next { margin-top: 14px; }
+
+#feedbackText { margin: 14px 0 10px; font-weight: 700; }
+.breakdown-legend { margin: 14px 0 8px; color: var(--muted); font-size: 13px; }
+.breakdown-row { display: grid; grid-template-columns: 90px 1fr; align-items: center; gap: 8px; margin: 8px 0; }
+.mini-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(38px, 38px)); gap: 4px; }
+.mini-card { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 6px; background: #292929; border: 1px solid #444; }
+.mini-card.played { background: var(--card); color: #111; }
+.mini-card.played.red { color: var(--red); }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat-grid div { min-height: 82px; display: flex; flex-direction: column; justify-content: center; gap: 5px; border-radius: 10px; background: var(--surface-2); padding: 12px; }
+.stat-grid span { color: var(--muted); font-size: 13px; }
+.stat-grid strong { font-size: 24px; }
+.mode-stat { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #303030; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (max-height: 650px) {
+  .app { grid-template-rows: 52px 32px minmax(0, 1fr) 102px; }
+  .card { width: min(52vw, 210px); }
+  .deal-hint { display: none; }
+}
