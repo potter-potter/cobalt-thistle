@@ -1,8 +1,6 @@
 "use strict";
 
-const SUITS = ["♠", "♥", "♦", "♣"];
-const RED_SUITS = ["♥", "♦"];
-const HIGH_CARD_ORDER = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
+const { SUITS, RED_SUITS, parseCard, expectedBossAnswer, sameArray } = TacticsLogic;
 const STORAGE_KEY = "cobaltThistleTactics";
 
 const GAME_LABELS = {
@@ -161,20 +159,8 @@ function takeFromBag(items, bagName, previousId) {
   return item;
 }
 
-function parseCard(card) {
-  return { rank: card.slice(0, -1), suit: card.slice(-1) };
-}
-
 function isRed(card) {
   return RED_SUITS.includes(parseCard(card).suit);
-}
-
-function expectedBossAnswer(scenario) {
-  const { rank, suit } = parseCard(scenario.card);
-  const rankIndex = HIGH_CARD_ORDER.indexOf(rank);
-  const gone = new Set(scenario.gone);
-  const higherCards = HIGH_CARD_ORDER.slice(rankIndex + 1).map(higherRank => `${higherRank}${suit}`);
-  return higherCards.every(card => gone.has(card)) ? "unbeatable" : "beatable";
 }
 
 function validateLibrary(data) {
@@ -417,10 +403,6 @@ function updateMoveControls() {
   els.submitMoveButton.disabled = puzzleScored || (!completeAction && !completePlay) || (hasSelectedWild && !els.declareSuit.value);
   els.undoMoveButton.disabled = puzzleScored || selectedCards.length === 0;
   els.clearMoveButton.disabled = puzzleScored || (selectedCards.length === 0 && selectedAction === null && !els.declareSuit.value);
-}
-
-function sameArray(first, second) {
-  return first.length === second.length && first.every((value, index) => value === second[index]);
 }
 
 function matchingAnswer() {

@@ -1,8 +1,6 @@
 "use strict";
 
-const SUITS = ["♠", "♥", "♦", "♣"];
-const RED_SUITS = ["♥", "♦"];
-const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+const { SUITS, RED_SUITS, RANKS } = CardLogic;
 
 const PRESETS = {
   keyRank: { name: "Basic: Key Rank", label: "Key Rank", type: "rank", defaultRank: "8" },
@@ -93,21 +91,8 @@ function saveStats() {
   localStorage.setItem("cardCounterStats", JSON.stringify(stats));
 }
 
-function createDeck() {
-  deck = [];
-  for (const r of RANKS) {
-    for (const s of SUITS) deck.push({ rank: r, suit: s });
-  }
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-}
-
 function setRandomStop() {
-  const min = stopPoint === "random8" ? 8 : 20;
-  const max = stopPoint === "random8" ? 20 : 45;
-  quizNextStop = dealt.length + min + Math.floor(Math.random() * (max - min + 1));
+  quizNextStop = dealt.length + CardLogic.randomStopOffset(stopPoint);
 }
 
 function isRandomStop() {
@@ -116,7 +101,7 @@ function isRandomStop() {
 
 function newDeck() {
   stopAuto();
-  createDeck();
+  deck = CardLogic.createDeck();
   dealt = [];
   deckStartedAt = Date.now();
   deckAllCorrect = true;
@@ -149,20 +134,6 @@ function renderCard(card) {
   els.card.classList.add("flip");
   window.setTimeout(() => els.card.classList.remove("flip"), 80);
 }
-
-function getPlayed(cardFilter) {
-  return dealt.filter(cardFilter).length;
-}
-
-function getCount(cardFilter) {
-  return countFrame === "played"
-    ? getPlayed(cardFilter)
-    : dealt.length === 0 ? 4 : 4 - getPlayed(cardFilter);
-}
-
-function suitPlayed(s) { return getPlayed(card => card.suit === s); }
-
-function rankPlayed(r) { return getPlayed(card => card.rank === r); }
 
 function updateStatus() {
   els.progressText.textContent = `${dealt.length} / 52`;
@@ -205,12 +176,7 @@ function dealNext() {
 }
 
 function hiloCount() {
-  return dealt.reduce((count, card) => {
-    const n = card.rank === "A" ? 11 : /^[0-9]+$/.test(card.rank) ? Number(card.rank) : 10;
-    if (n === 11 || n === 10) return count - 1;
-    if (n >= 2 && n <= 6) return count + 1;
-    return count;
-  }, 0);
+  return CardLogic.hiloCount(dealt);
 }
 
 function stopAuto() {
@@ -337,13 +303,11 @@ function openQuiz() {
 }
 
 function frameCount(total, filter) {
-  const played = getPlayed(filter);
-  return countFrame === "played" ? played : total - played;
+  return CardLogic.countInFrame(dealt, total, filter, countFrame);
 }
 
 function actualDrySuit() {
-  const max = Math.max(...SUITS.map(suitPlayed));
-  return SUITS.filter(s => suitPlayed(s) === max);
+  return CardLogic.mostPlayedSuits(dealt);
 }
 
 function hiloAnswerLabel(count) {

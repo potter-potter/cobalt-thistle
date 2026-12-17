@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="table-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>Crazy Eights Table · Cobalt Thistle</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="table-body">
+  <main class="table-app">
+    <header class="table-header">
+      <a class="table-back" href="./" aria-label="Back to Counter" title="Back to Counter">‹</a>
+      <div class="table-title">
+        <p class="eyebrow">COBALT THISTLE</p>
+        <h1>Crazy Eights Table</h1>
+      </div>
+      <button class="icon-button" id="tableSettingsButton" type="button" aria-label="Table settings" title="Table settings">⚙</button>
+    </header>
+
+    <section class="table-status" aria-label="Game status">
+      <div><span class="table-label">Bot</span><strong id="botCount">7 cards</strong></div>
+      <div id="drawCountWrap"><span class="table-label">Draw</span><strong id="drawCount">37</strong></div>
+      <div><span class="table-label">You</span><strong id="playerCount">7 cards</strong></div>
+    </section>
+    <button id="countCheckButton" class="control-button secondary count-check-launch" type="button" aria-controls="countCheckResults" aria-pressed="false">Hold to Reveal Counts</button>
+    <div id="countCheckResults" class="count-check-results" aria-label="Cards unknown to you in the draw pile and bot's hand" aria-live="polite" hidden>
+      <div class="count-check-result"><span>8s</span><strong id="countEightsValue">0</strong></div>
+      <div class="count-check-result"><span>♠</span><strong id="countSpadesValue">0</strong></div>
+      <div class="count-check-result"><span>♥</span><strong id="countHeartsValue">0</strong></div>
+      <div class="count-check-result"><span>♦</span><strong id="countDiamondsValue">0</strong></div>
+      <div class="count-check-result"><span>♣</span><strong id="countClubsValue">0</strong></div>
+    </div>
+
+    <section class="table-rule-card" aria-live="polite">
+      <p class="eyebrow">ACTIVE PLAY</p>
+      <p id="activeRule" class="active-rule"></p>
+      <p id="turnMessage" class="turn-message"></p>
+    </section>
+
+    <section class="discard-section" aria-label="Discard pile">
+      <div class="discard-head">
+        <h2>Discard pile</h2>
+        <span id="lastMove" class="last-move" aria-live="polite"></span>
+      </div>
+      <div class="discard-layout">
+        <div id="topDiscard" class="table-card-face" aria-label="Top discard"></div>
+        <div id="discardHistory" class="discard-history" aria-label="Recent discards"></div>
+      </div>
+    </section>
+
+    <section class="hand-section-table" aria-labelledby="handHeading">
+      <div class="hand-heading-table">
+        <h2 id="handHeading">Your hand</h2>
+        <span id="stackHint">Tap a legal card to start a play.</span>
+      </div>
+      <div id="playerHand" class="player-hand-table" role="group" aria-label="Cards in your hand"></div>
+      <div id="selectedPlaySummary" class="selected-play-summary" aria-live="polite">No cards selected</div>
+      <div id="wildSuitPicker" class="wild-suit-picker" hidden>
+        <p>Choose the next active suit</p>
+        <div id="wildSuitOptions" class="wild-suit-options"></div>
+      </div>
+      <div class="table-actions">
+        <button id="drawButton" class="control-button secondary" type="button">Draw</button>
+        <button id="clearPlayButton" class="control-button secondary" type="button">Clear</button>
+        <button id="playButton" class="control-button" type="button">Play Stack</button>
+      </div>
+    </section>
+
+    <p id="tableNotice" class="table-notice" role="status" aria-live="polite"></p>
+    <p id="tableStats" class="table-stats" aria-live="polite"></p>
+  </main>
+
+    <div id="reshuffleModal" class="modal-backdrop" hidden>
+      <section class="modal table-modal" role="dialog" aria-modal="true" aria-labelledby="reshuffleTitle" aria-describedby="reshuffleMessage">
+        <h2 id="reshuffleTitle">Discard reshuffled</h2>
+        <p id="reshuffleMessage">The discard pile was shuffled into the draw pile.</p>
+        <button id="dismissReshuffleButton" class="control-button" type="button">Continue</button>
+      </section>
+    </div>
+
+  <div id="quizModal" class="modal-backdrop" hidden>
+    <section class="modal quiz-modal table-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+      <h2 id="quizTitle">Count Quiz</h2>
+      <p id="quizPrompt" class="table-quiz-prompt"></p>
+      <div id="quizAnswers" class="table-quiz-answers"></div>
+      <button id="submitQuizButton" class="control-button" type="button">Check Answer</button>
+      <div id="quizFeedback" class="table-quiz-feedback" role="status" aria-live="polite" hidden></div>
+      <button id="resumeTurnButton" class="control-button" type="button" hidden>Resume Turn</button>
+    </section>
+  </div>
+
+  <div id="settingsModal" class="modal-backdrop" hidden>
+    <section class="modal table-modal" role="dialog" aria-modal="true" aria-labelledby="tableSettingsTitle">
+      <div class="modal-heading">
+        <h2 id="tableSettingsTitle">Table Settings</h2>
+        <button id="closeTableSettingsButton" class="icon-button" type="button" aria-label="Close settings">×</button>
+      </div>
+      <label class="setting">
+        <span>Quiz cadence</span>
+        <select id="quizCadenceSelect">
+          <option value="every3">Every 3 turns</option>
+          <option value="random3to5">Random 3–5 turns</option>
+          <option value="off">Off</option>
+        </select>
+      </label>
+      <label class="setting">
+        <span>Quiz focus</span>
+        <select id="quizFocusSelect">
+          <option value="both">Unknown Suits &amp; Ranks</option>
+          <option value="locations">Unknown Suit Counts</option>
+          <option value="unseen">Unknown Rank Counts</option>
+        </select>
+      </label>
+      <label class="setting toggle-setting">
+        <span>Show draw-pile count</span>
+        <input id="showDrawCountInput" type="checkbox" checked>
+      </label>
+      <label class="setting">
+        <span>Discard history</span>
+        <select id="discardPeekSelect">
+          <option value="hidden">Hidden</option>
+          <option value="top">Top card only</option>
+          <option value="last3">Last 3 cards</option>
+        </select>
+      </label>
+      <label class="setting toggle-setting">
+        <span>Highlight legal cards</span>
+        <input id="highlightLegalInput" type="checkbox" checked>
+      </label>
+      <p id="tableStorageNotice" class="storage-notice" role="status" hidden></p>
+      <button id="resetTableStatsButton" class="control-button danger" type="button">Reset Quiz Stats</button>
+    </section>
+  </div>
+
+  <div id="roundModal" class="modal-backdrop" hidden>
+    <section class="modal table-modal round-modal" role="dialog" aria-modal="true" aria-labelledby="roundTitle">
+      <p class="eyebrow">ROUND COMPLETE</p>
+      <h2 id="roundTitle"></h2>
+      <p id="roundSummary"></p>
+      <button id="playAgainButton" class="control-button" type="button">Play Again</button>
+    </section>
+  </div>
+
+  <script src="./card-logic.js"></script>
+  <script src="./table-logic.js"></script>
+  <script src="./table.js"></script>
+</body>
+</html>

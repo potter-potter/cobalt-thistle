@@ -12,6 +12,18 @@ python3 -m http.server 4173
 
 Open [http://localhost:4173](http://localhost:4173). The app is static, so no install, build, account, or backend is needed. Stop the server with **Ctrl+C**.
 
+## Run the logic tests
+
+With Node.js installed, run:
+
+```sh
+npm test
+```
+
+The built-in Node test runner needs no additional packages. Tests cover 52-card
+deck uniqueness, counting and table rules, the Crazy Eights bot and quizzes,
+quiz-stop ranges, Tactics scoring, and puzzle data.
+
 ## What you can do
 
 ### Deal and practice
@@ -57,6 +69,12 @@ Tap the small **T** button beside Settings to open the separate Card Tactics pag
 - Immediate **Optimal**, **Playable, but risky**, or **Blunder** feedback with an explanation. Some scenarios also offer Pass or Draw.
 - **Void Recall**, a short memory drill, and **Boss Flash**, a timed 30-second high-card drill.
 - A local puzzle streak and best Boss Flash score, stored only in this browser.
+
+### Crazy Eights Table
+
+Tap the **8** button immediately to the left of **T** to play Crazy Eights against the computer. You must play a legal card when you have one; otherwise draw one card per press, up to three. If a drawn card is legal, it waits for you to play it; if three cards are unplayable, your turn passes. If the opening discard is an 8, your first play can be any card. Press and hold **Hold to Reveal Counts** to see unknown 8s and suit totals (draw pile plus bot hand), then release to hide them. Count quizzes may ask for suit cards unknown to you (in the draw pile or bot's hand), not bot-hand-only counts. Play same-rank stacks of up to four cards in order, declare a suit when playing an 8, and answer count quizzes during the round. The bot, quiz cadence, draw-pile count, discard history, and legal-card highlights are controlled from Table Settings.
+
+The table runs in the browser without a backend. Quiz stats and preferences are stored locally; game hands are not uploaded.
 
 ### Track your stats
 

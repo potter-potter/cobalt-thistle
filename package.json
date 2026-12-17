@@ -1,0 +1,7 @@
+{
+  "name": "cobalt-thistle",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
