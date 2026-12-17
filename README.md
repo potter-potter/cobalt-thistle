@@ -42,7 +42,7 @@ Use **Settings** to choose the key rank, target suit, whether quiz questions ask
 ### Stop and quiz
 
 - Choose **Quiz Now** to pause and test yourself at any point.
-- Or configure automatic stops in Settings: a random point from 20–45 cards, every 15 cards, or at the end of the deck.
+- Or configure automatic stops in Settings: a random point from 8–20 or 20–45 cards, every 15 cards, or at the end of the deck.
 - Select an answer and tap **Check Answers**. Feedback marks each answer correct, close (off by one), or incorrect, and shows the correct answer.
 - For tracked-card breakdowns, **light cards have been dealt** and **dark cards are still unseen**.
 - Choose **Continue Deck** or start a **New Shuffled Deck** after the result.

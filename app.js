@@ -62,7 +62,7 @@ let presetKey = "keyRank";
 let rank = "8";
 let suit = "♠";
 let countFrame = "remaining";
-let stopPoint = "random";
+let stopPoint = "random20";
 let autoSpeed = 1000;
 let autoTimer = null;
 let isAuto = false;
@@ -105,7 +105,13 @@ function createDeck() {
 }
 
 function setRandomStop() {
-  quizNextStop = 20 + Math.floor(Math.random() * 26);
+  const min = stopPoint === "random8" ? 8 : 20;
+  const max = stopPoint === "random8" ? 20 : 45;
+  quizNextStop = dealt.length + min + Math.floor(Math.random() * (max - min + 1));
+}
+
+function isRandomStop() {
+  return stopPoint === "random8" || stopPoint === "random20";
 }
 
 function newDeck() {
@@ -115,7 +121,7 @@ function newDeck() {
   deckStartedAt = Date.now();
   deckAllCorrect = true;
   quizAnswers = {};
-  if (stopPoint === "random") setRandomStop();
+  if (isRandomStop()) setRandomStop();
   else if (stopPoint === "15") quizNextStop = 15;
   else quizNextStop = 52;
   renderCard(null);
@@ -192,7 +198,7 @@ function dealNext() {
   } else if (stopPoint === "15" && dealt.length > 0 && dealt.length % 15 === 0) {
     stopAuto();
     openQuiz();
-  } else if (stopPoint === "random" && dealt.length === quizNextStop) {
+  } else if (isRandomStop() && dealt.length === quizNextStop) {
     stopAuto();
     openQuiz();
   }
@@ -571,7 +577,7 @@ els.newDeckButton.addEventListener("click", newDeck);
 els.newQuizDeckButton.addEventListener("click", newDeck);
 els.continueButton.addEventListener("click", () => {
   els.quizModal.hidden = true;
-  if (stopPoint === "random") quizNextStop = dealt.length + 20 + Math.floor(Math.random() * 26);
+  if (isRandomStop()) setRandomStop();
   else if (stopPoint === "15") quizNextStop = dealt.length + 15;
 });
 els.submitQuizButton.addEventListener("click", submitQuiz);
@@ -586,7 +592,7 @@ els.suitSelect.addEventListener("change", () => { suit = els.suitSelect.value; n
 els.countFrameSelect.addEventListener("change", () => { countFrame = els.countFrameSelect.value; });
 els.stopPointSelect.addEventListener("change", () => {
   stopPoint = els.stopPointSelect.value;
-  if (stopPoint === "random") setRandomStop();
+  if (isRandomStop()) setRandomStop();
   else if (stopPoint === "15") quizNextStop = dealt.length + 15;
   else quizNextStop = 52;
 });
