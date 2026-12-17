@@ -49,6 +49,15 @@ Use **Settings** to choose the key rank, target suit, whether quiz questions ask
 
 For example, if the quiz asks **“How many 8s remain?”** and all four 8s have already appeared, the correct answer is **0**. A result like **“✓ 8s: Correct — 0; you answered 0”** means you got it right. In the card breakdown, all four 8s should be light, meaning they were dealt; none remain unseen.
 
+### Card Tactics
+
+Tap the small **T** button beside Settings to open the separate Card Tactics page. It includes:
+
+- 25 static strategy puzzles for Crazy Eights, President / Daifugo, and trick-taking. Filter by game, principle, or difficulty, then select a card or ordered stack and submit your play.
+- Immediate **Optimal**, **Playable, but risky**, or **Blunder** feedback with an explanation. Some scenarios also offer Pass or Draw.
+- **Void Recall**, a short memory drill, and **Boss Flash**, a timed 30-second high-card drill.
+- A local puzzle streak and best Boss Flash score, stored only in this browser.
+
 ### Track your stats
 
 Open **Stats** to see your exact-answer streak, best recorded speed, quiz count, overall accuracy, and accuracy by preset. A best speed is recorded only when every quiz in a deck is answered exactly and the end-of-deck quiz is correct. Stats are stored locally in your browser using `localStorage`; **Reset Stats** clears them. They are not uploaded.

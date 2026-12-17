@@ -1,0 +1,865 @@
+{
+  "rulesets": {
+    "crazy-eights-standard-v1": "Crazy Eights: match rank or suit; an 8 can name any suit.",
+    "crazy-eights-same-rank-stack-v1": "Stacking house rule: the first card must be legal; each following card matches rank; the final card sets the suit.",
+    "daifugo-single-2-high-v1": "Daifugo singles: higher single beats lower single; rank order runs from 3 up to 2; passing is allowed.",
+    "daifugo-pairs-2-high-v1": "Daifugo pairs: match the pair size; higher pair beats lower pair; rank order runs from 3 up to 2.",
+    "spades-follow-suit-v1": "Spades: follow the led suit when possible; spades are trump; higher cards win within a suit.",
+    "hearts-follow-suit-v1": "Hearts: follow the led suit when possible; the highest card in the led suit wins; hearts score points."
+  },
+  "puzzles": [
+    {
+      "id": "ce-001",
+      "game": "crazy-eights",
+      "principle": "boss-card-check",
+      "difficulty": 1,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "The opponent has one card and is confirmed void in diamonds. Which legal play best attacks that weakness?",
+      "table": "9♥ is on the discard pile.",
+      "opponentCards": 1,
+      "intel": ["An 8 can name the next suit.", "The opponent is confirmed void in ♦."],
+      "hand": ["9♣", "4♥", "8♠"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["8♠"],
+          "declareSuit": "♦",
+          "verdict": "optimal",
+          "explanation": "Name diamonds to steer play into the opponent's confirmed void while they are one card from going out."
+        },
+        {
+          "play": ["9♣"],
+          "verdict": "risky",
+          "explanation": "This is legal, but it does not use the confirmed void to pressure the opponent."
+        },
+        {
+          "play": ["4♥"],
+          "verdict": "blunder",
+          "explanation": "Keeping the hearts suit gives the opponent no reason to draw on their known void."
+        }
+      ]
+    },
+    {
+      "id": "ce-002",
+      "game": "crazy-eights",
+      "principle": "stack-ordering",
+      "difficulty": 2,
+      "ruleset": "crazy-eights-same-rank-stack-v1",
+      "prompt": "Both sevens can be stacked. Which order ends the play in the opponent's void suit?",
+      "table": "7♦ is showing. The house rule allows consecutive same-rank cards.",
+      "opponentCards": 2,
+      "intel": ["The opponent is confirmed void in ♣."],
+      "hand": ["7♥", "7♣"],
+      "playLength": 2,
+      "answerKey": [
+        {
+          "play": ["7♥", "7♣"],
+          "verdict": "optimal",
+          "explanation": "Both sevens can begin on rank; ending with 7♣ puts the opponent's confirmed void suit on top."
+        },
+        {
+          "play": ["7♣", "7♥"],
+          "verdict": "risky",
+          "explanation": "This finishes on hearts, a suit the opponent has not been shown to lack."
+        }
+      ]
+    },
+    {
+      "id": "ce-003",
+      "game": "crazy-eights",
+      "principle": "void-exploitation",
+      "difficulty": 1,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "Which move changes the suit to the opponent's confirmed void?",
+      "table": "5♠ is showing.",
+      "opponentCards": 3,
+      "intel": ["The opponent is confirmed void in ♦."],
+      "hand": ["5♦", "J♠", "8♥"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["8♥"],
+          "declareSuit": "♦",
+          "verdict": "optimal",
+          "explanation": "The eight lets you name diamonds, the suit the opponent is known to be unable to follow."
+        },
+        {
+          "play": ["5♦"],
+          "verdict": "risky",
+          "explanation": "This follows the rank, but does not force the known void suit."
+        },
+        {
+          "play": ["J♠"],
+          "verdict": "blunder",
+          "explanation": "This keeps spades in play and misses the available chance to steer toward diamonds."
+        }
+      ]
+    },
+    {
+      "id": "ce-004",
+      "game": "crazy-eights",
+      "principle": "blocking-the-leader",
+      "difficulty": 2,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "The next player has one card. Which play gives them the hardest follow-up?",
+      "table": "4♣ is showing.",
+      "opponentCards": 1,
+      "intel": ["The next player is confirmed void in ♥."],
+      "hand": ["8♦", "4♥", "7♣"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["8♦"],
+          "declareSuit": "♥",
+          "verdict": "optimal",
+          "explanation": "Changing to hearts targets the next player's confirmed void while they are one card from going out."
+        },
+        {
+          "play": ["7♣"],
+          "verdict": "risky",
+          "explanation": "This is legal, but leaves the next player a normal chance to follow clubs."
+        },
+        {
+          "play": ["4♥"],
+          "verdict": "blunder",
+          "explanation": "Following the rank gives up the stronger option to force hearts."
+        }
+      ]
+    },
+    {
+      "id": "ce-005",
+      "game": "crazy-eights",
+      "principle": "power-card-discipline",
+      "difficulty": 1,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "There is no immediate threat. Which legal card preserves your most flexible option?",
+      "table": "3♠ is showing.",
+      "opponentCards": 5,
+      "intel": ["No opponent is close to going out.", "An 8 can change the suit later."],
+      "hand": ["3♥", "8♦", "9♠"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["3♥"],
+          "verdict": "optimal",
+          "explanation": "The three is legal and keeps the flexible eight for a more urgent turn."
+        },
+        {
+          "play": ["9♠"],
+          "verdict": "risky",
+          "explanation": "This is legal, but changes the suit without a stated strategic need."
+        },
+        {
+          "play": ["8♦"],
+          "declareSuit": "♥",
+          "verdict": "blunder",
+          "explanation": "Spending the only suit-changing card now gives up flexibility while no one is close to winning."
+        }
+      ]
+    },
+    {
+      "id": "ce-006",
+      "game": "crazy-eights",
+      "principle": "stack-ordering",
+      "difficulty": 3,
+      "ruleset": "crazy-eights-same-rank-stack-v1",
+      "prompt": "Play all three sixes. Which order leaves spades on top?",
+      "table": "6♣ is showing. Consecutive same-rank cards may be stacked.",
+      "opponentCards": 3,
+      "intel": ["The opponent is confirmed void in ♠."],
+      "hand": ["6♥", "6♠", "6♦"],
+      "playLength": 3,
+      "answerKey": [
+        {
+          "play": ["6♥", "6♦", "6♠"],
+          "verdict": "optimal",
+          "explanation": "The same-rank stack is legal, and ending with 6♠ puts the opponent's confirmed void suit on top."
+        },
+        {
+          "play": ["6♦", "6♥", "6♠"],
+          "verdict": "optimal",
+          "explanation": "This legal order also ends in spades, the opponent's confirmed void suit."
+        },
+        {
+          "play": ["6♠", "6♥", "6♦"],
+          "verdict": "risky",
+          "explanation": "This stack is legal, but ends in diamonds instead of the known void suit."
+        },
+        {
+          "play": ["6♥", "6♠", "6♦"],
+          "verdict": "risky",
+          "explanation": "This stack is legal, but its final card leaves diamonds on top."
+        },
+        {
+          "play": ["6♠", "6♦", "6♥"],
+          "verdict": "risky",
+          "explanation": "This stack is legal, but it finishes in hearts rather than the opponent's void suit."
+        },
+        {
+          "play": ["6♦", "6♠", "6♥"],
+          "verdict": "risky",
+          "explanation": "This stack is legal, but it finishes in hearts rather than the opponent's void suit."
+        }
+      ]
+    },
+    {
+      "id": "ce-007",
+      "game": "crazy-eights",
+      "principle": "boss-card-check",
+      "difficulty": 2,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "The next player has two cards. Which play uses your power card to steer away from their strength?",
+      "table": "J♦ is showing.",
+      "opponentCards": 2,
+      "intel": ["The next player is confirmed void in ♥."],
+      "hand": ["J♣", "4♦", "8♠"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["8♠"],
+          "declareSuit": "♥",
+          "verdict": "optimal",
+          "explanation": "The eight changes the suit to hearts, the next player's confirmed void."
+        },
+        {
+          "play": ["4♦"],
+          "verdict": "risky",
+          "explanation": "Following diamonds is legal, but does not exploit the known information."
+        },
+        {
+          "play": ["J♣"],
+          "verdict": "blunder",
+          "explanation": "The rank match gives up the chance to steer play to the opponent's void."
+        }
+      ]
+    },
+    {
+      "id": "ce-008",
+      "game": "crazy-eights",
+      "principle": "power-card-discipline",
+      "difficulty": 2,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "No opponent is near going out. Which play avoids spending the eight unnecessarily?",
+      "table": "10♠ is showing.",
+      "opponentCards": 4,
+      "intel": ["You have two ordinary legal plays.", "The eight is your only suit-changing card."],
+      "hand": ["10♥", "Q♠", "8♦"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["10♥"],
+          "verdict": "optimal",
+          "explanation": "The ten is legal and preserves the eight for a turn when changing suits has more value."
+        },
+        {
+          "play": ["Q♠"],
+          "verdict": "risky",
+          "explanation": "This is also legal, but spends a useful spade without an advantage stated in the scenario."
+        },
+        {
+          "play": ["8♦"],
+          "declareSuit": "♥",
+          "verdict": "blunder",
+          "explanation": "There is no immediate threat that justifies using your only suit-changing card."
+        }
+      ]
+    },
+    {
+      "id": "pr-001",
+      "game": "president",
+      "principle": "blocking-the-leader",
+      "difficulty": 2,
+      "ruleset": "daifugo-pairs-2-high-v1",
+      "prompt": "Beat the pair of queens with the strongest pair you can play.",
+      "table": "The current play is a pair of queens.",
+      "opponentCards": 1,
+      "intel": ["Pairs must be matched by pairs.", "In this ruleset, 2 is the highest rank."],
+      "hand": ["A♠", "A♥", "2♠", "2♥"],
+      "playLength": 2,
+      "answerKey": [
+        {
+          "play": ["2♠", "2♥"],
+          "verdict": "optimal",
+          "explanation": "The pair matches the required size and 2 is the highest rank in this ruleset, denying the one-card leader the current lead."
+        },
+        {
+          "play": ["2♥", "2♠"],
+          "verdict": "optimal",
+          "explanation": "The order within the pair does not change its strength; 2 is the highest rank here."
+        },
+        {
+          "play": ["A♠", "A♥"],
+          "verdict": "risky",
+          "explanation": "Aces beat queens, but using them leaves the stronger pair of 2s in hand."
+        },
+        {
+          "play": ["A♥", "A♠"],
+          "verdict": "risky",
+          "explanation": "Aces beat queens, but using them leaves the stronger pair of 2s in hand."
+        }
+      ]
+    },
+    {
+      "id": "pr-002",
+      "game": "president",
+      "principle": "blocking-the-leader",
+      "difficulty": 1,
+      "ruleset": "daifugo-single-2-high-v1",
+      "prompt": "You have the lead. Which single gives you the strongest control card against the one-card leader?",
+      "table": "You may lead any single.",
+      "opponentCards": 1,
+      "intel": ["The opponent has one card.", "In this ruleset, 2 is highest."],
+      "hand": ["4♥", "A♠", "2♣"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["2♣"],
+          "verdict": "optimal",
+          "explanation": "The 2 is the highest single and takes the lead away from the one-card opponent."
+        },
+        {
+          "play": ["A♠"],
+          "verdict": "risky",
+          "explanation": "The ace is strong, but the 2 is the higher control card against the one-card leader."
+        },
+        {
+          "play": ["4♥"],
+          "verdict": "blunder",
+          "explanation": "The low 4 gives up the chance to put your strongest control card to use against the leader."
+        }
+      ]
+    },
+    {
+      "id": "pr-003",
+      "game": "president",
+      "principle": "power-card-discipline",
+      "difficulty": 1,
+      "ruleset": "daifugo-single-2-high-v1",
+      "prompt": "There is no leader threat. Which play keeps your strongest control card?",
+      "table": "You have the opening lead.",
+      "opponentCards": 5,
+      "intel": ["You can lead any single.", "A 2 is highest in this ruleset."],
+      "hand": ["3♦", "8♣", "2♥"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["3♦"],
+          "verdict": "optimal",
+          "explanation": "Lead a low card while keeping the 2 as a later control card."
+        },
+        {
+          "play": ["8♣"],
+          "verdict": "risky",
+          "explanation": "This sheds a middle card but gives away more control than the low lead."
+        },
+        {
+          "play": ["2♥"],
+          "verdict": "blunder",
+          "explanation": "Spending the highest card on a safe opening lead wastes its ability to take a later pile."
+        }
+      ]
+    },
+    {
+      "id": "pr-004",
+      "game": "president",
+      "principle": "boss-card-check",
+      "difficulty": 2,
+      "ruleset": "daifugo-pairs-2-high-v1",
+      "prompt": "The one-card leader is playing a pair. What is your strongest response?",
+      "table": "Pair of kings.",
+      "opponentCards": 1,
+      "intel": ["You must match the pair size.", "2 is highest in this ruleset."],
+      "hand": ["10♠", "10♥", "2♣", "2♦"],
+      "playLength": 2,
+      "answerKey": [
+        {
+          "play": ["2♣", "2♦"],
+          "verdict": "optimal",
+          "explanation": "The pair of 2s beats the pair of kings and uses the strongest legal response against the leader."
+        },
+        {
+          "play": ["2♦", "2♣"],
+          "verdict": "optimal",
+          "explanation": "The pair order is immaterial; this is the highest pair available."
+        },
+        {
+          "action": "pass",
+          "verdict": "risky",
+          "explanation": "Passing leaves the one-card opponent in control even though you hold a pair of 2s that beats kings."
+        }
+      ]
+    },
+    {
+      "id": "pr-005",
+      "game": "president",
+      "principle": "blocking-the-leader",
+      "difficulty": 2,
+      "ruleset": "daifugo-single-2-high-v1",
+      "prompt": "You cannot beat the current 2. What is the correct defensive choice?",
+      "table": "A single 2 is on the pile.",
+      "opponentCards": 1,
+      "intel": ["No rank beats a 2 in this ruleset.", "Passing preserves your cards."],
+      "hand": ["5♥", "8♣", "K♠"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "action": "pass",
+          "verdict": "optimal",
+          "explanation": "The 2 is unbeatable in this ruleset; passing avoids wasting a card that cannot take the pile."
+        }
+      ]
+    },
+    {
+      "id": "pr-006",
+      "game": "president",
+      "principle": "stack-ordering",
+      "difficulty": 2,
+      "ruleset": "daifugo-pairs-2-high-v1",
+      "prompt": "Beat the pair of eights while keeping the 2 pair in reserve.",
+      "table": "Pair of 8s.",
+      "opponentCards": 3,
+      "intel": ["Pairs must match in size.", "A pair of tens is enough to take this pile."],
+      "hand": ["10♠", "10♥", "2♠", "2♥"],
+      "playLength": 2,
+      "answerKey": [
+        {
+          "play": ["10♠", "10♥"],
+          "verdict": "optimal",
+          "explanation": "The pair of tens wins this pile and preserves the pair of 2s for a more important control moment."
+        },
+        {
+          "play": ["10♥", "10♠"],
+          "verdict": "optimal",
+          "explanation": "The order within the pair does not matter; tens are enough, so keep the pair of 2s."
+        },
+        {
+          "play": ["2♠", "2♥"],
+          "verdict": "risky",
+          "explanation": "The 2s win, but spend the strongest pair on a pile the tens can take."
+        },
+        {
+          "play": ["2♥", "2♠"],
+          "verdict": "risky",
+          "explanation": "The 2s win, but spend the strongest pair on a pile the tens can take."
+        }
+      ]
+    },
+    {
+      "id": "pr-007",
+      "game": "president",
+      "principle": "power-card-discipline",
+      "difficulty": 1,
+      "ruleset": "daifugo-single-2-high-v1",
+      "prompt": "The table has a single ace. Your cards cannot beat it. What should you do?",
+      "table": "Single ace.",
+      "opponentCards": 4,
+      "intel": ["Only a 2 beats an ace in this ruleset.", "You do not hold a 2."],
+      "hand": ["4♠", "7♦", "J♣"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "action": "pass",
+          "verdict": "optimal",
+          "explanation": "None of your cards can beat the ace, so pass rather than spend a card without taking control."
+        }
+      ]
+    },
+    {
+      "id": "pr-008",
+      "game": "president",
+      "principle": "power-card-discipline",
+      "difficulty": 2,
+      "ruleset": "daifugo-pairs-2-high-v1",
+      "prompt": "Both pairs beat the current pair. Which play keeps the stronger pair in reserve?",
+      "table": "Pair of 6s is on the pile.",
+      "opponentCards": 2,
+      "intel": ["Both pairs match the required size.", "The opponent has not shown a higher pair."],
+      "hand": ["7♣", "7♦", "9♥", "9♠"],
+      "playLength": 2,
+      "answerKey": [
+        {
+          "play": ["7♣", "7♦"],
+          "verdict": "optimal",
+          "explanation": "The pair of sevens beats sixes and preserves the higher pair of nines for later."
+        },
+        {
+          "play": ["7♦", "7♣"],
+          "verdict": "optimal",
+          "explanation": "The pair order does not matter; sevens win this pile while the higher pair stays in hand."
+        },
+        {
+          "play": ["9♥", "9♠"],
+          "verdict": "risky",
+          "explanation": "The nines win, but spend the higher pair on a pile the sevens can take."
+        },
+        {
+          "play": ["9♠", "9♥"],
+          "verdict": "risky",
+          "explanation": "The nines win, but spend the higher pair on a pile the sevens can take."
+        }
+      ]
+    },
+    {
+      "id": "tt-001",
+      "game": "trick-taking",
+      "principle": "power-card-discipline",
+      "difficulty": 1,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "Your partner is already winning. Follow suit without overtaking.",
+      "table": "Spades are led; your partner has played A♠ and is currently winning.",
+      "opponentCards": 3,
+      "intel": ["You must follow spades if possible.", "Your partner's ace is currently high."],
+      "hand": ["2♠", "Q♠", "4♥"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["2♠"],
+          "verdict": "optimal",
+          "explanation": "Follow spades with the lowest card and preserve the queen while your partner's ace is winning."
+        },
+        {
+          "play": ["Q♠"],
+          "verdict": "risky",
+          "explanation": "This follows suit, but overtakes your partner and spends a stronger card unnecessarily."
+        }
+      ]
+    },
+    {
+      "id": "tt-002",
+      "game": "trick-taking",
+      "principle": "boss-card-check",
+      "difficulty": 1,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "Take the trick with the highest card you can safely afford.",
+      "table": "K♠ is led. No higher spade has appeared this hand.",
+      "opponentCards": 2,
+      "intel": ["You must follow spades.", "A♠ is the only rank above K♠."],
+      "hand": ["A♠", "8♠", "K♥"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["A♠"],
+          "verdict": "optimal",
+          "explanation": "The ace is the only card in your hand that beats the king while following suit."
+        },
+        {
+          "play": ["8♠"],
+          "verdict": "blunder",
+          "explanation": "The eight follows suit but loses to the king, so it cannot take the trick."
+        }
+      ]
+    },
+    {
+      "id": "tt-003",
+      "game": "trick-taking",
+      "principle": "void-exploitation",
+      "difficulty": 2,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "You are void in diamonds and your partner is already winning with a trump. Discard safely.",
+      "table": "♦ is led; your partner has trumped with 4♠ and is winning.",
+      "opponentCards": 4,
+      "intel": ["You are void in ♦.", "Your partner's trump currently wins."],
+      "hand": ["2♠", "4♥", "K♠"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["4♥"],
+          "verdict": "optimal",
+          "explanation": "You cannot follow diamonds, and your partner is winning with trump; discard the low heart and preserve both spades."
+        },
+        {
+          "play": ["2♠"],
+          "verdict": "risky",
+          "explanation": "This spends a trump while your partner is already taking the trick."
+        },
+        {
+          "play": ["K♠"],
+          "verdict": "blunder",
+          "explanation": "The king of spades is a powerful control card and is unnecessary while your partner's trump is winning."
+        }
+      ]
+    },
+    {
+      "id": "tt-004",
+      "game": "trick-taking",
+      "principle": "blocking-the-leader",
+      "difficulty": 2,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "The opponent is currently winning. Which card takes the trick?",
+      "table": "Q♥ is led; the opponent has played K♥.",
+      "opponentCards": 1,
+      "intel": ["You must follow hearts.", "A♥ has not appeared."],
+      "hand": ["A♥", "8♥", "2♣"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["A♥"],
+          "verdict": "optimal",
+          "explanation": "The ace follows suit and beats the opponent's king, stopping them from taking the trick."
+        },
+        {
+          "play": ["8♥"],
+          "verdict": "blunder",
+          "explanation": "The eight follows suit but loses to the king, leaving the opponent in control."
+        }
+      ]
+    },
+    {
+      "id": "tt-005",
+      "game": "trick-taking",
+      "principle": "power-card-discipline",
+      "difficulty": 1,
+      "ruleset": "hearts-follow-suit-v1",
+      "prompt": "Your partner is winning the heart trick. Avoid taking it with a point card.",
+      "table": "10♥ is led; your partner has played A♥ and is winning.",
+      "opponentCards": 4,
+      "intel": ["Hearts are worth points.", "You must follow hearts."],
+      "hand": ["2♥", "Q♥", "A♣"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["2♥"],
+          "verdict": "optimal",
+          "explanation": "Follow with the low heart so your partner keeps the trick and you avoid spending the queen of hearts."
+        },
+        {
+          "play": ["Q♥"],
+          "verdict": "risky",
+          "explanation": "The queen adds a point card to a trick your partner is already winning."
+        }
+      ]
+    },
+    {
+      "id": "tt-006",
+      "game": "trick-taking",
+      "principle": "boss-card-check",
+      "difficulty": 2,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "Your partner is not winning. Use the smallest card that beats the current high card.",
+      "table": "J♦ is led; an opponent has played Q♦.",
+      "opponentCards": 3,
+      "intel": ["You must follow diamonds.", "K♦ and A♦ are both still unseen."],
+      "hand": ["K♦", "A♦", "5♦"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["K♦"],
+          "verdict": "optimal",
+          "explanation": "The king beats the queen while preserving the ace as your highest remaining diamond."
+        },
+        {
+          "play": ["A♦"],
+          "verdict": "risky",
+          "explanation": "The ace wins, but it is stronger than needed while the king can already take the trick."
+        },
+        {
+          "play": ["5♦"],
+          "verdict": "blunder",
+          "explanation": "The five follows suit but cannot beat the queen."
+        }
+      ]
+    },
+    {
+      "id": "tt-007",
+      "game": "trick-taking",
+      "principle": "power-card-discipline",
+      "difficulty": 2,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "Lead a low side-suit card and preserve your trump control.",
+      "table": "You are leading; spades are trump.",
+      "opponentCards": 3,
+      "intel": ["A low side-suit lead is the stated plan.", "Preserve your trump for a later control trick."],
+      "hand": ["4♥", "6♦", "9♠"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["4♥"],
+          "verdict": "optimal",
+          "explanation": "The low heart follows the plan and keeps the spade trump available for control."
+        },
+        {
+          "play": ["6♦"],
+          "verdict": "risky",
+          "explanation": "This is a higher side-suit lead without a stated reason to expose it."
+        },
+        {
+          "play": ["9♠"],
+          "verdict": "blunder",
+          "explanation": "Leading the trump spends control before the side-suit plan calls for it."
+        }
+      ]
+    },
+    {
+      "id": "tt-008",
+      "game": "trick-taking",
+      "principle": "void-exploitation",
+      "difficulty": 3,
+      "ruleset": "spades-follow-suit-v1",
+      "prompt": "Choose the safest club lead. The opponent is void and may ruff.",
+      "table": "You are on lead. The opponent is known to be void in ♣ and holds one trump.",
+      "opponentCards": 2,
+      "intel": ["A low lead tests the void while keeping your high club safe from a possible ruff."],
+      "hand": ["3♣", "K♣", "2♥"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "play": ["3♣"],
+          "verdict": "optimal",
+          "explanation": "Lead the low club to test the void while keeping your king safe from a possible ruff."
+        },
+        {
+          "play": ["K♣"],
+          "verdict": "risky",
+          "explanation": "The lead reaches the void opponent but risks exposing your king to the known trump."
+        },
+        {
+          "play": ["2♥"],
+          "verdict": "blunder",
+          "explanation": "A heart lead gives up the chance to test the opponent's confirmed club void."
+        }
+      ]
+    },
+    {
+      "id": "ce-009",
+      "game": "crazy-eights",
+      "principle": "power-card-discipline",
+      "difficulty": 1,
+      "ruleset": "crazy-eights-standard-v1",
+      "prompt": "You have no legal play. What should you do?",
+      "table": "5♥ is on the discard pile.",
+      "opponentCards": 3,
+      "intel": ["You must match suit or rank, or play an 8.", "Your hand contains no 8."],
+      "hand": ["K♣", "3♠", "10♦"],
+      "playLength": 1,
+      "answerKey": [
+        {
+          "action": "draw",
+          "verdict": "optimal",
+          "explanation": "None of your cards matches the 5♥ by suit or rank, and you have no 8. Draw rather than make an illegal play."
+        }
+      ]
+    }
+  ],
+  "voidRecall": [
+    {
+      "id": "vr-001",
+      "events": ["Bot A followed ♦ with 4♦.", "The next lead was ♣; Bot A drew, and the log confirmed no clubs."],
+      "answer": "♣",
+      "explanation": "The event log explicitly confirmed Bot A had no clubs."
+    },
+    {
+      "id": "vr-002",
+      "events": ["Bot A followed ♥ with 8♥.", "Spades were led; Bot A drew and the table log marked a spade void."],
+      "answer": "♠",
+      "explanation": "The confirmed void was spades."
+    },
+    {
+      "id": "vr-003",
+      "events": ["Bot A played 2♣ on a club lead.", "Diamonds were led next; Bot A could not follow, and ♦ was marked void."],
+      "answer": "♦",
+      "explanation": "The log confirmed Bot A could not follow diamonds."
+    },
+    {
+      "id": "vr-004",
+      "events": ["Bot A followed ♠ with 10♠.", "On the next heart lead, Bot A drew; the log confirmed no hearts."],
+      "answer": "♥",
+      "explanation": "The confirmed void was hearts."
+    },
+    {
+      "id": "vr-005",
+      "events": ["The table recorded Bot A following ♣.", "Bot A later failed to follow ♦; the rules log confirmed a diamond void."],
+      "answer": "♦",
+      "explanation": "Bot A was explicitly recorded as void in diamonds."
+    },
+    {
+      "id": "vr-006",
+      "events": ["Bot A played Q♥ on a heart lead.", "A club was led later; Bot A drew and the log confirmed no clubs."],
+      "answer": "♣",
+      "explanation": "The event log confirmed Bot A had no clubs."
+    },
+    {
+      "id": "vr-007",
+      "events": ["Bot A followed ♦ on the first trick.", "A spade was led later; Bot A could not follow, and ♠ was marked void."],
+      "answer": "♠",
+      "explanation": "The confirmed void was spades."
+    },
+    {
+      "id": "vr-008",
+      "events": ["Bot A followed ♥ with 3♥.", "Clubs were led; Bot A drew and the log explicitly marked a club void."],
+      "answer": "♣",
+      "explanation": "The log explicitly marked Bot A void in clubs."
+    }
+  ],
+  "bossCards": [
+    {
+      "id": "bc-001",
+      "card": "Q♠",
+      "gone": ["A♠", "K♠", "J♠", "10♠"],
+      "answer": "unbeatable",
+      "explanation": "All higher spades have been seen; no unseen card of this suit can beat the queen."
+    },
+    {
+      "id": "bc-002",
+      "card": "Q♠",
+      "gone": ["A♠", "10♠"],
+      "answer": "beatable",
+      "explanation": "K♠ is still unseen, so a higher spade can beat the queen."
+    },
+    {
+      "id": "bc-003",
+      "card": "10♥",
+      "gone": ["A♥", "K♥", "Q♥", "J♥"],
+      "answer": "unbeatable",
+      "explanation": "Every higher heart has been seen; the ten is the highest unseen heart."
+    },
+    {
+      "id": "bc-004",
+      "card": "10♥",
+      "gone": ["A♥", "K♥"],
+      "answer": "beatable",
+      "explanation": "Q♥ and J♥ are still unseen and both outrank the ten."
+    },
+    {
+      "id": "bc-005",
+      "card": "K♦",
+      "gone": ["A♦"],
+      "answer": "unbeatable",
+      "explanation": "The ace is the only diamond rank above a king, and it has already appeared."
+    },
+    {
+      "id": "bc-006",
+      "card": "K♦",
+      "gone": [],
+      "answer": "beatable",
+      "explanation": "A♦ is still unseen and outranks the king."
+    },
+    {
+      "id": "bc-007",
+      "card": "J♣",
+      "gone": ["A♣", "K♣", "Q♣"],
+      "answer": "unbeatable",
+      "explanation": "All higher clubs have been seen, so no unseen club can beat the jack."
+    },
+    {
+      "id": "bc-008",
+      "card": "J♣",
+      "gone": ["A♣", "Q♣"],
+      "answer": "beatable",
+      "explanation": "K♣ is still unseen and outranks the jack."
+    },
+    {
+      "id": "bc-009",
+      "card": "8♦",
+      "gone": ["A♦", "K♦", "Q♦", "J♦", "10♦", "9♦"],
+      "answer": "unbeatable",
+      "explanation": "Every higher diamond has appeared; the eight is currently the highest unseen diamond."
+    },
+    {
+      "id": "bc-010",
+      "card": "8♦",
+      "gone": ["A♦", "K♦", "J♦", "9♦"],
+      "answer": "beatable",
+      "explanation": "Q♦ and 10♦ remain unseen and both outrank the eight."
+    }
+  ]
+}

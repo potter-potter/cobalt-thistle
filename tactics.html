@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="tactics-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>Card Tactics · Cobalt Thistle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tactics-body">
+  <main class="tactics-app">
+    <header class="tactics-header">
+      <a class="tactics-back" href="./" aria-label="Back to Counter" title="Back to Counter">‹</a>
+      <div>
+        <p class="eyebrow">COBALT THISTLE</p>
+        <h1>Card Tactics</h1>
+      </div>
+      <div class="tactics-streak" aria-live="polite">
+        <span id="streakLabel">Streak</span>
+        <strong id="streakValue">0</strong>
+      </div>
+    </header>
+
+    <nav class="tactics-tabs" aria-label="Practice mode">
+      <button class="tactics-tab active" type="button" data-view="puzzles" aria-pressed="true">Puzzles</button>
+      <button class="tactics-tab" type="button" data-view="void" aria-pressed="false">Void Recall</button>
+      <button class="tactics-tab" type="button" data-view="boss" aria-pressed="false">Boss Flash</button>
+    </nav>
+
+    <section class="tactics-view" id="puzzlesView" aria-labelledby="puzzlePrompt">
+      <div class="tactics-filters">
+        <label>
+          <span class="sr-only">Filter by game</span>
+          <select id="gameFilter" aria-label="Filter by game">
+            <option value="all">All games</option>
+          </select>
+        </label>
+        <label>
+          <span class="sr-only">Filter by principle</span>
+          <select id="principleFilter" aria-label="Filter by principle">
+            <option value="all">All principles</option>
+          </select>
+        </label>
+        <label class="filter-wide">
+          <span class="sr-only">Filter by difficulty</span>
+          <select id="difficultyFilter" aria-label="Filter by difficulty">
+            <option value="all">All difficulties</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="puzzle-card" id="puzzleCard">
+        <div class="puzzle-meta">
+          <span class="puzzle-number" id="puzzleNumber">Puzzle</span>
+          <span class="puzzle-tag" id="gameTag"></span>
+          <span class="puzzle-tag" id="principleTag"></span>
+          <span class="puzzle-difficulty" id="difficultyTag"></span>
+        </div>
+
+        <div class="puzzle-table">
+          <div class="table-line">
+            <span class="table-label">Table</span>
+            <strong id="tableSummary"></strong>
+          </div>
+          <div class="table-line" id="opponentLine" hidden>
+            <span class="table-label">Opponent</span>
+            <strong id="opponentSummary"></strong>
+          </div>
+          <ul class="puzzle-intel" id="puzzleIntel"></ul>
+        </div>
+
+        <div class="puzzle-prompt">
+          <p class="eyebrow">YOUR MOVE</p>
+          <h2 id="puzzlePrompt"></h2>
+          <p id="puzzleRuleset" class="ruleset-label"></p>
+        </div>
+
+        <div class="hand-section">
+          <div class="hand-heading">
+            <h3>Your hand</h3>
+            <span id="playHint"></span>
+          </div>
+          <div class="tactics-hand" id="playerHand" aria-label="Cards in your hand"></div>
+          <div class="selected-play">
+            <span class="table-label">Selected play</span>
+            <div class="selected-cards" id="selectedPlay" aria-live="polite">—</div>
+          </div>
+          <label class="declare-suit" id="declareSuitWrap" hidden>
+            <span>Declare suit</span>
+            <select id="declareSuit">
+              <option value="">Choose suit</option>
+              <option value="♠">♠ Spades</option>
+              <option value="♥">♥ Hearts</option>
+              <option value="♦">♦ Diamonds</option>
+              <option value="♣">♣ Clubs</option>
+            </select>
+          </label>
+          <div class="action-choices" id="actionChoices" hidden></div>
+          <div class="puzzle-controls">
+            <button class="control-button secondary" id="undoMoveButton" type="button">Undo</button>
+            <button class="control-button secondary" id="clearMoveButton" type="button">Clear</button>
+            <button class="control-button" id="submitMoveButton" type="button">Submit Move</button>
+          </div>
+        </div>
+
+        <div class="puzzle-result" id="puzzleResult" role="status" aria-live="polite" hidden>
+          <p class="verdict" id="verdictText"></p>
+          <p class="explanation" id="explanationText"></p>
+          <button class="control-button" id="nextPuzzleButton" type="button">Next Puzzle</button>
+        </div>
+      </div>
+
+      <p class="load-error" id="loadError" role="alert" hidden></p>
+      <p class="storage-notice" id="storageNotice" role="status" hidden></p>
+      <button class="text-button" id="randomPuzzleButton" type="button">Skip to a random puzzle</button>
+    </section>
+
+    <section class="tactics-view drill-view" id="voidView" aria-labelledby="voidTitle" hidden>
+      <div class="drill-card">
+        <p class="eyebrow">MEMORY DRILL</p>
+        <h2 id="voidTitle">One-Second Void Recall</h2>
+        <p class="drill-instructions">Watch the table notes, then recall the confirmed void.</p>
+        <div class="recall-stage" id="recallStage" aria-live="polite">
+          <p id="recallCue">Ready when you are.</p>
+        </div>
+        <button class="control-button" id="startRecallButton" type="button">Start Recall</button>
+        <div id="recallAnswers" class="suit-answers" hidden></div>
+        <p class="drill-feedback" id="recallFeedback" role="status" aria-live="polite"></p>
+        <button class="control-button secondary" id="nextRecallButton" type="button" hidden>Next Scenario</button>
+      </div>
+    </section>
+
+    <section class="tactics-view drill-view" id="bossView" aria-labelledby="bossTitle" hidden>
+      <div class="drill-card">
+        <p class="eyebrow">30-SECOND DRILL</p>
+        <h2 id="bossTitle">Timed Boss Card</h2>
+        <p class="drill-instructions">Can any unseen card of this suit beat yours?</p>
+        <div class="boss-timer" id="bossTimer" aria-live="off">30</div>
+        <div class="boss-scenario" id="bossScenario" hidden>
+          <p class="table-label">Cards gone</p>
+          <div class="gone-cards" id="goneCards"></div>
+          <p class="table-label boss-card-label">Your card</p>
+          <div class="boss-card-face" id="bossCardFace"></div>
+        </div>
+        <p class="boss-feedback" id="bossFeedback" role="status" aria-live="polite"></p>
+        <div class="boss-answers" id="bossAnswers" hidden>
+          <button class="control-button" type="button" data-boss-answer="unbeatable">BOSS<br><small>Unbeatable</small></button>
+          <button class="control-button secondary" type="button" data-boss-answer="beatable">Beatable</button>
+        </div>
+        <button class="control-button" id="startBossButton" type="button">Start 30 Seconds</button>
+        <div class="boss-summary" id="bossSummary" role="status" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="tactics.js"></script>
+</body>
+</html>
