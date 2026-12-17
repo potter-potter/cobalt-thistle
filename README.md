@@ -1,4 +1,4 @@
-# Card Counter Trainer
+# Cobalt Thistle
 
 A zero-dependency card counting trainer for a standard 52-card deck. It runs in a mobile or desktop browser and keeps stats on your device.
 
