@@ -9,7 +9,8 @@ const PRESETS = {
   crazyEights: { name: "Crazy Eights / Uno", label: "Crazy Eights", type: "eights" },
   president: { name: "President / Daifugo", label: "President", type: "president" },
   trickTaking: { name: "Trick-Taking", label: "Trick-Taking", type: "tricks" },
-  blackjack: { name: "Blackjack Hi-Lo", label: "Hi-Lo", type: "hilo" }
+  blackjack: { name: "Blackjack Hi-Lo", label: "Hi-Lo", type: "hilo" },
+  missingCard: { name: "Missing Card 1 deck", label: "Missing Card 1 deck", type: "missingCard", defaultSuit: "♠" }
 };
 
 const els = {
@@ -28,6 +29,7 @@ const els = {
   quizNowButton: document.querySelector("#quizNowButton"),
   newDeckButton: document.querySelector("#newDeckButton"),
   statsButton: document.querySelector("#statsButton"),
+  quizTitle: document.querySelector("#quizTitle"),
   quizModal: document.querySelector("#quizModal"),
   quizQuestions: document.querySelector("#quizQuestions"),
   submitQuizButton: document.querySelector("#submitQuizButton"),
@@ -70,6 +72,7 @@ let deckStartedAt = 0;
 let deckAllCorrect = true;
 let wakeLock = null;
 let quizAnswers = {};
+let missingCardRound = null;
 
 const defaultStats = {
   streak: 0,
@@ -101,14 +104,25 @@ function isRandomStop() {
 
 function newDeck() {
   stopAuto();
-  deck = CardLogic.createDeck();
+  const preset = PRESETS[presetKey];
+  missingCardRound = preset.type === "missingCard"
+    ? CardLogic.createMissingCardRound(suit)
+    : null;
+  deck = missingCardRound
+    ? [...missingCardRound.revealCards]
+    : CardLogic.createDeck();
   dealt = [];
   deckStartedAt = Date.now();
   deckAllCorrect = true;
   quizAnswers = {};
-  if (isRandomStop()) setRandomStop();
+  if (preset.type === "missingCard") quizNextStop = null;
+  else if (isRandomStop()) setRandomStop();
   else if (stopPoint === "15") quizNextStop = 15;
   else quizNextStop = 52;
+  els.quizNowButton.hidden = preset.type === "missingCard";
+  els.newDeckButton.textContent = preset.type === "missingCard" ? "New Round" : "New Deck";
+  els.continueButton.textContent = preset.type === "missingCard" ? "New Round" : "Continue Deck";
+  els.newQuizDeckButton.hidden = preset.type === "missingCard";
   renderCard(null);
   updateStatus();
   closeModals();
@@ -120,28 +134,29 @@ function renderCard(card) {
   els.card.classList.remove("red", "flip");
   if (!card) {
     els.topCorner.textContent = "–";
-    els.centerSuit.textContent = "♠";
+    els.centerSuit.textContent = PRESETS[presetKey].type === "missingCard" ? suit : "♠";
     els.bottomCorner.textContent = "–";
-    els.dealHint.textContent = "Tap to deal";
+    els.dealHint.textContent = PRESETS[presetKey].type === "missingCard" ? "Tap to reveal" : "Tap to deal";
     return;
   }
   els.topCorner.textContent = card.rank;
   els.centerSuit.textContent = card.suit;
   els.bottomCorner.textContent = card.rank;
   els.card.classList.toggle("red", isRed(card));
-  els.dealHint.textContent = "";
+  els.dealHint.textContent = PRESETS[presetKey].type === "missingCard" ? "Tap for next card" : "";
   void els.card.offsetWidth;
   els.card.classList.add("flip");
   window.setTimeout(() => els.card.classList.remove("flip"), 80);
 }
 
 function updateStatus() {
-  els.progressText.textContent = `${dealt.length} / 52`;
+  const preset = PRESETS[presetKey];
+  const total = preset.type === "missingCard" ? 12 : 52;
+  els.progressText.textContent = `${dealt.length} / ${total}`;
   els.progressText.hidden = !progressVisible;
   els.progressToggle.textContent = progressVisible ? "Hide" : "Show";
   els.progressToggle.setAttribute("aria-label", progressVisible ? "Hide progress" : "Show progress");
 
-  const preset = PRESETS[presetKey];
   if (preset.type === "rank") els.trackText.textContent = `Track: ${rank}s`;
   if (preset.type === "suit") els.trackText.textContent = `Track: ${suit}`;
   if (preset.type === "two") els.trackText.textContent = `Track: ${rank}s & ${suit}`;
@@ -149,11 +164,14 @@ function updateStatus() {
   if (preset.type === "president") els.trackText.textContent = "Track: 2s & Aces";
   if (preset.type === "tricks") els.trackText.textContent = `Track: ${suit} & Q♠ / Aces`;
   if (preset.type === "hilo") els.trackText.textContent = `Hi-Lo: ${hiloCount()}`;
+  if (preset.type === "missingCard") els.trackText.textContent = `Missing: ${suit}`;
 }
 
 function dealNext() {
-  if (els.quizModal.hidden === false) return;
-  if (dealt.length >= 52) {
+  if (!els.quizModal.hidden || !els.settingsModal.hidden || !els.statsModal.hidden) return;
+  const preset = PRESETS[presetKey];
+  const total = preset.type === "missingCard" ? 12 : 52;
+  if (dealt.length >= total) {
     stopAuto();
     return;
   }
@@ -163,7 +181,12 @@ function dealNext() {
   renderCard(card);
   updateStatus();
 
-  if (dealt.length === 52) {
+  if (preset.type === "missingCard") {
+    if (dealt.length === 12) {
+      stopAuto();
+      openQuiz();
+    }
+  } else if (dealt.length === 52) {
     stopAuto();
     openQuiz();
   } else if (stopPoint === "15" && dealt.length > 0 && dealt.length % 15 === 0) {
@@ -205,7 +228,8 @@ function toggleAuto() {
     stopAuto();
     return;
   }
-  if (dealt.length >= 52) newDeck();
+  const total = PRESETS[presetKey].type === "missingCard" ? 12 : 52;
+  if (dealt.length >= total) newDeck();
   isAuto = true;
   els.autoButton.textContent = "Pause";
   acquireWakeLock();
@@ -234,6 +258,21 @@ function suitAnswers() {
     button.type = "button";
     button.textContent = s;
     button.dataset.value = s;
+    wrap.appendChild(button);
+  });
+  return wrap;
+}
+
+function cardRankAnswers(suit) {
+  const wrap = document.createElement("div");
+  wrap.className = "quiz-answer-grid";
+  RANKS.forEach(cardRank => {
+    const button = document.createElement("button");
+    const card = { rank: cardRank, suit };
+    button.type = "button";
+    button.textContent = `${cardRank}${suit}`;
+    button.classList.toggle("red", isRed(card));
+    button.dataset.value = cardRank;
     wrap.appendChild(button);
   });
   return wrap;
@@ -278,7 +317,12 @@ function openQuiz() {
   const preset = PRESETS[presetKey];
   const frame = countFrame === "remaining" ? "remain" : "have been played";
 
-  if (preset.type === "rank") {
+  els.quizTitle.textContent = preset.type === "missingCard"
+    ? "Missing Card 1 deck"
+    : "Stop & Quiz";
+  if (preset.type === "missingCard") {
+    addQuestion("missingCard", `Which ${suit} card was missing?`, cardRankAnswers(suit));
+  } else if (preset.type === "rank") {
     addQuestion("rank", `How many ${rank}s ${frame}?`, numericAnswers(4));
   } else if (preset.type === "suit") {
     addQuestion("suit", `How many ${suit} cards ${frame}?`, numericAnswers(13));
@@ -327,7 +371,14 @@ function submitQuiz() {
   }
 
   const checks = [];
-  if (preset.type === "rank") {
+  if (preset.type === "missingCard") {
+    checks.push({
+      id: "missingCard",
+      label: "Missing card",
+      actual: missingCardRound.missingCard.rank,
+      type: "card"
+    });
+  } else if (preset.type === "rank") {
     checks.push({ id: "rank", label: `${rank}s`, actual: frameCount(4, c => c.rank === rank), type: "number" });
   } else if (preset.type === "suit") {
     checks.push({ id: "suit", label: `${suit} cards`, actual: frameCount(13, c => c.suit === suit), type: "number" });
@@ -364,6 +415,9 @@ function submitQuiz() {
       diff = guessNumber - check.actual;
       exact = diff === 0;
       close = Math.abs(diff) === 1;
+    } else if (check.type === "card") {
+      exact = guess === check.actual;
+      diff = exact ? 0 : 1;
     } else {
       exact = check.actual.includes(guess);
       diff = exact ? 0 : 1;
@@ -407,12 +461,14 @@ function submitQuiz() {
 }
 
 function formatGuess(check, guess) {
+  if (check.type === "card") return `${guess}${suit}`;
   return check.type === "hilo" ? hiloAnswerLabel(Number(guess)) : guess;
 }
 
 function formatActual(check) {
   if (check.type === "hilo") return hiloAnswerLabel(check.actual);
   if (check.type === "suit") return check.actual.join(" or ");
+  if (check.type === "card") return `${check.actual}${suit}`;
   return check.actual;
 }
 
@@ -421,7 +477,8 @@ function renderBreakdown() {
   const breakdown = document.createElement("div");
   let cards = [];
   let title = "";
-  if (preset.type === "rank") { cards = RANKS.includes(rank) ? SUITS.map(s => ({ rank, suit: s })) : []; title = `${rank}s`; }
+  if (preset.type === "missingCard") { cards = RANKS.map(r => ({ rank: r, suit })); title = `Missing ${suit}`; }
+  else if (preset.type === "rank") { cards = RANKS.includes(rank) ? SUITS.map(s => ({ rank, suit: s })) : []; title = `${rank}s`; }
   else if (preset.type === "suit") { cards = RANKS.map(r => ({ rank: r, suit })); title = suit; }
   else if (preset.type === "two") {
     cards = SUITS.map(s => ({ rank, suit: s })).concat(RANKS.map(r => ({ rank: r, suit })));
@@ -540,6 +597,10 @@ els.quizNowButton.addEventListener("click", () => {
 els.newDeckButton.addEventListener("click", newDeck);
 els.newQuizDeckButton.addEventListener("click", newDeck);
 els.continueButton.addEventListener("click", () => {
+  if (PRESETS[presetKey].type === "missingCard") {
+    newDeck();
+    return;
+  }
   els.quizModal.hidden = true;
   if (isRandomStop()) setRandomStop();
   else if (stopPoint === "15") quizNextStop = dealt.length + 15;

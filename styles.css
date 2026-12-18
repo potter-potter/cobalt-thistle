@@ -227,6 +227,7 @@ button { cursor: pointer; }
   color: #111;
   border-color: var(--accent);
 }
+.quiz-answer-grid button.red { color: #ff7777; }
 .quiz-actions { margin-top: 12px; }
 .quiz-actions .control-button { width: 100%; }
 .quiz-next { margin-top: 14px; }

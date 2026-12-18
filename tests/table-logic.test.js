@@ -115,6 +115,27 @@ test("playing an ordered same-rank stack sets the active card from its final car
   assert.deepEqual(game.playerHand, [card("K", "♣")]);
 });
 
+test("player and bot can both play same-rank stacks under the same rules", () => {
+  const game = fixture({
+    playerHand: [card("3", "♦"), card("3", "♣"), card("K", "♦")],
+    botHand: [card("3", "♥"), card("3", "♠"), card("Q", "♥")],
+    discardPile: [card("4", "♥")],
+    activeSuit: "♦",
+    activeRank: "3"
+  });
+
+  TableLogic.applyPlay(game, "player", [card("3", "♦"), card("3", "♣")]);
+  const botMove = TableLogic.chooseBotMove(game);
+
+  assert.equal(botMove.cards.length, 2);
+  assert.ok(botMove.cards.every(played => played.rank === "3"));
+  TableLogic.applyPlay(game, "bot", botMove.cards, botMove.declaredSuit);
+
+  assert.equal(game.lastMove.side, "bot");
+  assert.equal(game.lastMove.cards.length, 2);
+  assert.ok(game.lastMove.cards.every(played => played.rank === "3"));
+});
+
 test("discard cards retain the side that played them", () => {
   const game = fixture({
     playerHand: [card("7", "♥")],

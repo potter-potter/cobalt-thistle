@@ -16,6 +16,22 @@ test("a shuffled standard deck contains exactly 52 unique cards", () => {
   assert.deepEqual([...cardIds].sort(), expectedCardIds.sort());
 });
 
+test("Missing Card rounds reveal 12 unique cards and leave exactly one rank hidden", () => {
+  const { missingCard, revealCards } = CardLogic.createMissingCardRound("♠", () => 0);
+  const revealedRanks = revealCards.map(card => card.rank);
+
+  assert.equal(revealCards.length, 12);
+  assert.equal(new Set(revealedRanks).size, 12);
+  assert.ok(revealCards.every(card => card.suit === "♠"));
+  assert.equal(missingCard.suit, "♠");
+  assert.ok(!revealedRanks.includes(missingCard.rank));
+  assert.deepEqual(
+    [...revealedRanks, missingCard.rank].sort(),
+    [...CardLogic.RANKS].sort()
+  );
+  assert.throws(() => CardLogic.createMissingCardRound("?", () => 0), RangeError);
+});
+
 test("shuffle returns a new array without losing or duplicating cards", () => {
   const cards = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }];
   const shuffled = CardLogic.shuffle(cards, () => 0);

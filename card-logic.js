@@ -22,6 +22,13 @@
     return shuffle(cards, random);
   }
 
+  function createMissingCardRound(suit, random = Math.random) {
+    if (!SUITS.includes(suit)) throw new RangeError(`Unknown suit: ${suit}`);
+    const cards = shuffle(RANKS.map(rank => ({ rank, suit })), random);
+    const missingCard = cards.pop();
+    return { missingCard, revealCards: cards };
+  }
+
   function countInFrame(cards, total, filter, frame) {
     if (frame !== "played" && frame !== "remaining") {
       throw new RangeError(`Unknown count frame: ${frame}`);
@@ -71,6 +78,7 @@
     RANKS,
     shuffle,
     createDeck,
+    createMissingCardRound,
     countInFrame,
     mostPlayedSuits,
     hiloCount,

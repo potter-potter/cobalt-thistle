@@ -25,6 +25,17 @@ test("Counter places the Crazy Eights button immediately before Tactics", () => 
   assert.ok(tableLink < tacticsLink);
 });
 
+test("Missing Card is available as a preset without adding a bottom control", () => {
+  const html = fs.readFileSync("index.html", "utf8");
+  const js = fs.readFileSync("app.js", "utf8");
+
+  assert.match(js, /missingCard: \{ name: "Missing Card 1 deck"[^}]*type: "missingCard"/);
+  assert.match(js, /preset\.type === "missingCard" \? 12 : 52/);
+  assert.match(js, /Which \$\{suit\} card was missing\?/);
+  assert.doesNotMatch(html, /missingCardDrillButton|missingCardModal/);
+  assert.doesNotMatch(html, /drill-launch-row/);
+});
+
 test("Tactics loads tactics logic before its app", () => {
   const html = fs.readFileSync("tactics.html", "utf8");
   const logicScript = html.indexOf('<script src="./tactics-logic.js"></script>');
